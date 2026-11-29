@@ -78914,6 +78914,22 @@
         ]
       },
       "id": "node/custom_bump_1795194873474"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/custom_bump_1795287473720",
+        "traffic_calming": "bump",
+        "name": "مطب مخصص مؤكد"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.914064476131507,
+          29.952610388043368
+        ]
+      },
+      "id": "node/custom_bump_1795287473720"
     }
   ]
 }
