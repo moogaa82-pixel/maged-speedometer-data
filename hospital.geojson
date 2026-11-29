@@ -6143,6 +6143,39 @@
     },
     {
       "type": "Feature",
+      "id": "node/14405982203",
+      "properties": {
+        "@id": "node/14405982203",
+        "name": "مستشفى الرحاب التخصصى",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.459587,
+          30.8845874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14409080079",
+      "properties": {
+        "@id": "node/14409080079",
+        "name": "Town Hospital",
+        "brand": "Town Hospital",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.4366595,
+          30.0098402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/28661710",
       "properties": {
         "@id": "way/28661710",
@@ -8064,6 +8097,22 @@
         "coordinates": [
           29.8732341,
           31.201362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/402805557",
+      "properties": {
+        "@id": "way/402805557",
+        "name": "El Gouna Hospital",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.6698302,
+          27.3954614
         ]
       }
     },
@@ -10364,6 +10413,21 @@
         "coordinates": [
           29.5738264,
           30.8905375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1583261940",
+      "properties": {
+        "@id": "way/1583261940",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2274356,
+          30.0452915
         ]
       }
     },

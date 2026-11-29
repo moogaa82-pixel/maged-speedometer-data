@@ -12152,6 +12152,23 @@
     },
     {
       "type": "Feature",
+      "id": "way/1341524894",
+      "properties": {
+        "@id": "way/1341524894",
+        "name": "Mobil",
+        "brand": "Mobil",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3780005,
+          30.1043264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/1343787490",
       "properties": {
         "@id": "way/1343787490",
@@ -12386,6 +12403,38 @@
         "coordinates": [
           31.4964006,
           30.0437067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1585593534",
+      "properties": {
+        "@id": "way/1585593534",
+        "name": "Emarat Misr",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.5040104,
+          30.0745819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1585594386",
+      "properties": {
+        "@id": "way/1585594386",
+        "name": "ChillOut",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.5038801,
+          30.0754641
         ]
       }
     },

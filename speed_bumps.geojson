@@ -3755,6 +3755,21 @@
     },
     {
       "type": "Feature",
+      "id": "node/5760297197",
+      "properties": {
+        "@id": "node/5760297197",
+        "traffic_calming": "rumble_strip"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.416544,
+          30.0157351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "node/6022944889",
       "properties": {
         "@id": "node/6022944889",
@@ -5138,6 +5153,7 @@
       "id": "node/6422801008",
       "properties": {
         "@id": "node/6422801008",
+        "name": "AUC Terminal",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -6898,8 +6914,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.2657205,
-          30.0691205
+          31.2657145,
+          30.0691153
         ]
       }
     },
@@ -11551,8 +11567,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.233601,
-          30.0289474
+          31.2336036,
+          30.0289718
         ]
       }
     },
@@ -36828,8 +36844,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          31.7344197,
-          30.3189385
+          31.7344184,
+          30.31892
         ]
       }
     },
