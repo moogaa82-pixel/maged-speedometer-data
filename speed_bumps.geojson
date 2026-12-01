@@ -78930,6 +78930,54 @@
         ]
       },
       "id": "node/custom_bump_1795287473720"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/custom_bump_1795194465744",
+        "traffic_calming": "bump",
+        "name": "مطب مخصص مؤكد"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.954790627324027,
+          29.95257149802832
+        ]
+      },
+      "id": "node/custom_bump_1795194465744"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/custom_bump_1795194475815",
+        "traffic_calming": "bump",
+        "name": "مطب مخصص مؤكد"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.954509179213225,
+          29.95235539679484
+        ]
+      },
+      "id": "node/custom_bump_1795194475815"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/custom_bump_1795194614635",
+        "traffic_calming": "bump",
+        "name": "مطب مخصص مؤكد"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.943201334942252,
+          29.932058125704994
+        ]
+      },
+      "id": "node/custom_bump_1795194614635"
     }
   ]
 }
