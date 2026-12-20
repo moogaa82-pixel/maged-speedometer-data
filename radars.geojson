@@ -10653,6 +10653,22 @@
           29.963089
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14498752119",
+      "properties": {
+        "@id": "node/14498752119",
+        "maxspeed": "60",
+        "highway": "speed_camera"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3190975,
+          30.102355
+        ]
+      }
     }
   ]
 }
