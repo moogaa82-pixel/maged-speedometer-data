@@ -824,22 +824,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/602443132",
-      "properties": {
-        "@id": "node/602443132",
-        "name": "موبيل",
-        "amenity": "fuel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.2874608,
-          29.9075228
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/603022449",
       "properties": {
         "@id": "node/603022449",
@@ -1702,21 +1686,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/1153013599",
-      "properties": {
-        "@id": "node/1153013599",
-        "amenity": "fuel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.2168171,
-          30.1474385
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/1154167032",
       "properties": {
         "@id": "node/1154167032",
@@ -2290,21 +2259,6 @@
         "coordinates": [
           31.2092245,
           29.9965236
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/1935379573",
-      "properties": {
-        "@id": "node/1935379573",
-        "amenity": "fuel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.2053518,
-          29.9989323
         ]
       }
     },
@@ -3766,22 +3720,6 @@
         "coordinates": [
           31.2081102,
           30.0516749
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/3859845385",
-      "properties": {
-        "@id": "node/3859845385",
-        "name": "بنزينة توتال",
-        "amenity": "fuel"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.312619,
-          30.0084196
         ]
       }
     },
@@ -12435,6 +12373,186 @@
         "coordinates": [
           31.5038801,
           30.0754641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597433070",
+      "properties": {
+        "@id": "way/1597433070",
+        "name": "بنزينة التعاون للبترول",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2657753,
+          30.0736272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597433086",
+      "properties": {
+        "@id": "way/1597433086",
+        "name": "بنزينة موبيل",
+        "brand": "Mobil",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2758111,
+          30.0914019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597433095",
+      "properties": {
+        "@id": "way/1597433095",
+        "name": "محطه وقود موبيل الوايلي",
+        "brand": "Mobil",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2806606,
+          30.1045162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719724",
+      "properties": {
+        "@id": "way/1597719724",
+        "name": "Mobil",
+        "brand": "Mobil",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.287106,
+          29.9075797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719776",
+      "properties": {
+        "@id": "way/1597719776",
+        "name": "كار جاس",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2052548,
+          29.9989694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719830",
+      "properties": {
+        "@id": "way/1597719830",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.208997,
+          30.0139646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719831",
+      "properties": {
+        "@id": "way/1597719831",
+        "name": "Mobil",
+        "brand": "Mobil",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2093684,
+          30.0144138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719853",
+      "properties": {
+        "@id": "way/1597719853",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2267819,
+          30.1321081
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719885",
+      "properties": {
+        "@id": "way/1597719885",
+        "name": "محطة توتال للوقود",
+        "brand": "TotalEnergies",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2168093,
+          30.1473824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597736830",
+      "properties": {
+        "@id": "way/1597736830",
+        "name": "بنزينة التعاون",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2913558,
+          30.0093604
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597736836",
+      "properties": {
+        "@id": "way/1597736836",
+        "name": "بنزينة توتال",
+        "brand": "TotalEnergies",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3126105,
+          30.0083142
         ]
       }
     },

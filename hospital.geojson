@@ -3986,22 +3986,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/9974961422",
-      "properties": {
-        "@id": "node/9974961422",
-        "name": "مستشفى الحلميه العسكرى",
-        "amenity": "hospital"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.3182019,
-          30.1139213
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/10033391519",
       "properties": {
         "@id": "node/10033391519",
@@ -6508,6 +6492,22 @@
         "coordinates": [
           31.3260463,
           30.066535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/40580630",
+      "properties": {
+        "@id": "way/40580630",
+        "name": "مستشفى بدايات",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3576301,
+          30.0612044
         ]
       }
     },
@@ -10428,6 +10428,102 @@
         "coordinates": [
           31.2274356,
           30.0452915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1596148112",
+      "properties": {
+        "@id": "way/1596148112",
+        "name": "مستشفى بهتيم المركزي",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2722479,
+          30.1377257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597380829",
+      "properties": {
+        "@id": "way/1597380829",
+        "name": "مستشفى التداوي",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2976829,
+          30.1132874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719691",
+      "properties": {
+        "@id": "way/1597719691",
+        "name": "مستشفى الحلميه العسكرى",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.320066,
+          30.1137845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719701",
+      "properties": {
+        "@id": "way/1597719701",
+        "name": "مستشفى انبا برسوم العريان",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2946288,
+          29.9015106
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719763",
+      "properties": {
+        "@id": "way/1597719763",
+        "name": "مركز الرعاية الصحية الأولية بالعمرانية",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2031458,
+          29.9933378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1597719847",
+      "properties": {
+        "@id": "way/1597719847",
+        "name": "مستشفى أبو المنجا المركزي",
+        "amenity": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2308379,
+          30.1298517
         ]
       }
     },
