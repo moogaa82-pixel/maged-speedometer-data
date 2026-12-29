@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-27 02:58:30 UTC",
+  "updated_at_utc": "2026-12-29 22:06:32 UTC",
   "default_iso": "eg",
   "countries": {
     "eg": {
@@ -9,10 +9,10 @@
       "name": "Egypt",
       "name_ar": "مصر",
       "bbox": {
-        "min_lat": 21.99,
-        "max_lat": 31.7,
-        "min_lng": 24.69,
-        "max_lng": 36.9
+        "min_lng": 23.685668,
+        "min_lat": 19.771875,
+        "max_lng": 37.229037,
+        "max_lat": 31.675978
       },
       "path": "countries/eg",
       "firebase_path": "countries/eg",
