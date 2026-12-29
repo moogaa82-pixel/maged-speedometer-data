@@ -1,9 +1,12 @@
-name: Firebase Crowdsourced Bumps Sync
+name: Firebase Crowdsourced Bumps and Radars Sync
 
 on:
   schedule:
     - cron: '0 3 * * *' # Runs daily at 3:00 AM UTC
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+permissions:
+  contents: write
 
 jobs:
   sync-bumps:
@@ -11,19 +14,21 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.11'
 
       - name: Run Firebase Auto-Sync Script
+        env:
+          FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
         run: python scripts/firebase_github_sync.py
 
       - name: Commit & Push Changes
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add blacklisted_nodes.json speed_bumps.geojson radars.geojson version.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "auto(data): sync crowdsourced bumps and radars from Firebase" && git push)
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A -- countries countries_index.json blacklisted_nodes.json speed_bumps.geojson radars.geojson version.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "auto(data): sync crowdsourced bumps and radars from Firebase [skip ci]" && git push)
