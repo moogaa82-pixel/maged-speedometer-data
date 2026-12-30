@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install optional Google Auth for Service Account
-        run: pip install --quiet google-auth
+        run: pip install --quiet "google-auth[requests]" requests
 
       - name: Run Firebase Auto-Sync Script
         env:
