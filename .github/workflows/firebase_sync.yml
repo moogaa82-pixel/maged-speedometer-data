@@ -21,8 +21,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install optional Google Auth for Service Account
+        run: pip install --quiet google-auth
+
       - name: Run Firebase Auto-Sync Script
         env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_DB_SECRET: ${{ secrets.FIREBASE_DB_SECRET }}
         run: python scripts/firebase_github_sync.py
 

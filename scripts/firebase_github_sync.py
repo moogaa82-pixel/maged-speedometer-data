@@ -42,20 +42,56 @@ FIREBASE_BASE_URLS = [
 ]
 
 FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000
+FIREBASE_SCOPES = (
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/firebase.database",
+)
+
+_CACHED_BEARER_TOKEN: Optional[str] = None
 
 
-def _append_auth(url: str, secret: str) -> str:
-    if not secret:
-        return url
-    sep = "&" if "?" in url else "?"
-    return f"{url}{sep}auth={urllib.parse.quote(secret, safe='')}"
+def _get_firebase_access_token(sa_json_str: str) -> str:
+    global _CACHED_BEARER_TOKEN
+    if _CACHED_BEARER_TOKEN:
+        return _CACHED_BEARER_TOKEN
+    if not sa_json_str.strip():
+        return ""
+    try:
+        from google.auth.transport.requests import Request  # type: ignore
+        from google.oauth2 import service_account  # type: ignore
+
+        info = json.loads(sa_json_str)
+        creds = service_account.Credentials.from_service_account_info(info, scopes=list(FIREBASE_SCOPES))
+        creds.refresh(Request())
+        tok = str(creds.token or "")
+        if tok:
+            _CACHED_BEARER_TOKEN = tok
+        return tok
+    except Exception as e:
+        print(f"⚠️ Could not mint Firebase Service Account token: {e}")
+        return ""
 
 
-def fetch_firebase_data(secret: str = "") -> Dict[str, Any]:
+def _build_firebase_request(
+    url: str,
+    method: str = "GET",
+    secret: str = "",
+    bearer_token: str = "",
+) -> urllib.request.Request:
+    headers = {"User-Agent": "MagedFirebaseSync/2.1"}
+    final_url = url
+    if bearer_token:
+        headers["Authorization"] = f"Bearer {bearer_token}"
+    elif secret:
+        sep = "&" if "?" in url else "?"
+        final_url = f"{url}{sep}auth={urllib.parse.quote(secret, safe='')}"
+    return urllib.request.Request(final_url, headers=headers, method=method)
+
+
+def fetch_firebase_data(secret: str = "", bearer_token: str = "") -> Dict[str, Any]:
     for base in FIREBASE_BASE_URLS:
-        url = _append_auth(f"{base}/.json", secret)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "MagedFirebaseSync/2.0"})
+            req = _build_firebase_request(f"{base}/.json", method="GET", secret=secret, bearer_token=bearer_token)
             with urllib.request.urlopen(req, timeout=15) as response:
                 if response.status == 200:
                     data_str = response.read().decode("utf-8")
@@ -69,14 +105,23 @@ def fetch_firebase_data(secret: str = "") -> Dict[str, Any]:
     return {}
 
 
-def delete_firebase_node(node_path: str, secret: str = "", dry_run: bool = False) -> None:
+def delete_firebase_node(
+    node_path: str,
+    secret: str = "",
+    bearer_token: str = "",
+    dry_run: bool = False,
+) -> None:
     clean_path = node_path.strip("/")
     if dry_run:
         print(f"[dry-run] Would delete Firebase node: {clean_path}")
         return
-    url = _append_auth(f"{FIREBASE_BASE_URLS[0]}/{clean_path}.json", secret)
     try:
-        req = urllib.request.Request(url, method="DELETE", headers={"User-Agent": "MagedFirebaseSync/2.0"})
+        req = _build_firebase_request(
+            f"{FIREBASE_BASE_URLS[0]}/{clean_path}.json",
+            method="DELETE",
+            secret=secret,
+            bearer_token=bearer_token,
+        )
         with urllib.request.urlopen(req, timeout=15) as response:
             if response.status in (200, 204):
                 print(f"🔥 Cloud Purge Success: Deleted {clean_path}")
@@ -105,33 +150,42 @@ def sync_country_layer(
     kind: str,  # "bumps" or "radars"
     now_ms: Optional[int] = None,
     secret: str = "",
+    bearer_token: str = "",
     dry_run: bool = False,
     mirror_assets: bool = True,
 ) -> bool:
     """
     Merges pending/approved/rejected Firebase items for one country & layer into GitHub GeoJSON.
+    Also cleans stale or already-rejected entries from under_review_*.
     Returns True if any feature was added or removed (so caller knows to bump version.json).
     """
     if kind == "bumps":
         filename = "speed_bumps.geojson"
-        pending_key, approved_key, rejected_key = "pending_bumps", "approved_bumps", "rejected_bumps"
+        pending_key, approved_key, rejected_key, review_key = (
+            "pending_bumps", "approved_bumps", "rejected_bumps", "under_review_bumps"
+        )
     elif kind == "radars":
         filename = "radars.geojson"
-        pending_key, approved_key, rejected_key = "pending_radars", "approved_radars", "rejected_radars"
+        pending_key, approved_key, rejected_key, review_key = (
+            "pending_radars", "approved_radars", "rejected_radars", "under_review_radars"
+        )
     else:
         raise ValueError(f"Unsupported layer kind: {kind!r}")
 
     pending_map = fb_section.get(pending_key)
     approved_map = fb_section.get(approved_key)
     rejected_map = fb_section.get(rejected_key)
+    review_map = fb_section.get(review_key)
     if not isinstance(pending_map, dict):
         pending_map = {}
     if not isinstance(approved_map, dict):
         approved_map = {}
     if not isinstance(rejected_map, dict):
         rejected_map = {}
+    if not isinstance(review_map, dict):
+        review_map = {}
 
-    if not pending_map and not approved_map and not rejected_map:
+    if not pending_map and not approved_map and not rejected_map and not review_map:
         return False
 
     ts_now = now_ms if now_ms is not None else int(time.time() * 1000)
@@ -163,6 +217,20 @@ def sync_country_layer(
     for item_id, info in approved_map.items():
         if isinstance(info, dict):
             approved_to_add[str(item_id)] = info
+
+    stale_review_ids: Set[str] = set()
+    for rev_id, info in review_map.items():
+        rev_key = str(rev_id)
+        if rev_key in rejected_ids:
+            stale_review_ids.add(rev_key)
+            continue
+        if isinstance(info, dict):
+            try:
+                rev_ts = int(info.get("timestamp", ts_now))
+            except Exception:
+                rev_ts = ts_now
+            if ts_now - rev_ts > FOURTEEN_DAYS_MS:
+                stale_review_ids.add(rev_key)
 
     geojson = _load_or_empty_geojson(repo_root, iso, filename)
     features = geojson.get("features", [])
@@ -203,7 +271,7 @@ def sync_country_layer(
             continue
 
         if kind == "bumps":
-            props = {
+            props: Dict[str, Any] = {
                 "@id": f"node/{item_id}",
                 "traffic_calming": "bump",
                 "name": str(info.get("name") or "مطب مخصص مؤكد"),
@@ -218,6 +286,15 @@ def sync_country_layer(
                 "name": str(info.get("name") or "رادار رصد سرعة مؤكد"),
                 "source": "crowdsourced",
             }
+
+        raw_heading = info.get("heading")
+        if raw_heading is not None:
+            try:
+                heading_f = float(raw_heading)
+                if heading_f >= 0.0:
+                    props["heading"] = round(heading_f, 1)
+            except Exception:
+                pass
 
         filtered_features.append({
             "type": "Feature",
@@ -239,19 +316,20 @@ def sync_country_layer(
 
     # Auto-purge processed items from Firebase RTDB
     pfx = f"{purge_prefix.strip('/')}/" if purge_prefix.strip("/") else ""
+    del_kwargs = {"secret": secret, "bearer_token": bearer_token, "dry_run": dry_run}
     for r_id in sorted(rejected_ids):
-        delete_firebase_node(f"{pfx}{pending_key}/{r_id}", secret=secret, dry_run=dry_run)
-        if kind == "radars":
-            delete_firebase_node(f"{pfx}{rejected_key}/{r_id}", secret=secret, dry_run=dry_run)
-        elif r_id in rejected_map:
-            delete_firebase_node(f"{pfx}{rejected_key}/{r_id}", secret=secret, dry_run=dry_run)
+        delete_firebase_node(f"{pfx}{pending_key}/{r_id}", **del_kwargs)
+        if r_id in rejected_map or kind == "radars":
+            delete_firebase_node(f"{pfx}{rejected_key}/{r_id}", **del_kwargs)
     for a_id in sorted(approved_to_add.keys()):
-        delete_firebase_node(f"{pfx}{approved_key}/{a_id}", secret=secret, dry_run=dry_run)
-        delete_firebase_node(f"{pfx}{pending_key}/{a_id}", secret=secret, dry_run=dry_run)
+        delete_firebase_node(f"{pfx}{approved_key}/{a_id}", **del_kwargs)
+        delete_firebase_node(f"{pfx}{pending_key}/{a_id}", **del_kwargs)
+    for rev_id in sorted(stale_review_ids):
+        delete_firebase_node(f"{pfx}{review_key}/{rev_id}", **del_kwargs)
 
     print(
         f"🎉 [{iso.upper()}] {kind} sync done: {initial_count} -> {len(filtered_features)} "
-        f"(+{added_count}, -{removed_count}, changed={changed})"
+        f"(+{added_count}, -{removed_count}, stale_reviews={len(stale_review_ids)}, changed={changed})"
     )
     return changed
 
@@ -261,6 +339,7 @@ def sync_all_countries(
     fb_data: Dict[str, Any],
     now_ms: Optional[int] = None,
     secret: str = "",
+    bearer_token: str = "",
     dry_run: bool = False,
     mirror_assets: bool = True,
 ) -> List[str]:
@@ -271,16 +350,19 @@ def sync_all_countries(
     # 1. Legacy root Firebase nodes -> Egypt ("eg") with root mirror preserved
     if any(
         isinstance(fb_data.get(k), dict) and fb_data.get(k)
-        for k in ("pending_bumps", "approved_bumps", "rejected_bumps", "pending_radars", "approved_radars", "rejected_radars")
+        for k in (
+            "pending_bumps", "approved_bumps", "rejected_bumps", "under_review_bumps",
+            "pending_radars", "approved_radars", "rejected_radars", "under_review_radars",
+        )
     ):
         eg_changed = False
         eg_changed |= sync_country_layer(
             repo_root, DEFAULT_MIRROR_ISO, fb_data, "", "bumps",
-            now_ms=now_ms, secret=secret, dry_run=dry_run, mirror_assets=mirror_assets,
+            now_ms=now_ms, secret=secret, bearer_token=bearer_token, dry_run=dry_run, mirror_assets=mirror_assets,
         )
         eg_changed |= sync_country_layer(
             repo_root, DEFAULT_MIRROR_ISO, fb_data, "", "radars",
-            now_ms=now_ms, secret=secret, dry_run=dry_run, mirror_assets=mirror_assets,
+            now_ms=now_ms, secret=secret, bearer_token=bearer_token, dry_run=dry_run, mirror_assets=mirror_assets,
         )
         if eg_changed:
             changed_isos.add(DEFAULT_MIRROR_ISO)
@@ -296,11 +378,11 @@ def sync_all_countries(
             c_changed = False
             c_changed |= sync_country_layer(
                 repo_root, iso, country_section, f"countries/{iso}", "bumps",
-                now_ms=now_ms, secret=secret, dry_run=dry_run, mirror_assets=mirror_assets,
+                now_ms=now_ms, secret=secret, bearer_token=bearer_token, dry_run=dry_run, mirror_assets=mirror_assets,
             )
             c_changed |= sync_country_layer(
                 repo_root, iso, country_section, f"countries/{iso}", "radars",
-                now_ms=now_ms, secret=secret, dry_run=dry_run, mirror_assets=mirror_assets,
+                now_ms=now_ms, secret=secret, bearer_token=bearer_token, dry_run=dry_run, mirror_assets=mirror_assets,
             )
             if c_changed:
                 changed_isos.add(iso)
@@ -322,9 +404,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--no-assets-mirror", action="store_true", help="Do not mirror Egypt files to app/src/main/assets")
     args = parser.parse_args(argv)
 
+    sa_json = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON", "").strip()
+    bearer_token = _get_firebase_access_token(sa_json) if sa_json else ""
     secret = os.environ.get("FIREBASE_DB_SECRET", "").strip()
     print("🚀 Starting Multi-Country Firebase -> GitHub Auto-Sync Bridge...")
-    fb_data = fetch_firebase_data(secret=secret)
+    fb_data = fetch_firebase_data(secret=secret, bearer_token=bearer_token)
     if not fb_data:
         print("ℹ️ No new data or empty Firebase database. Nothing to sync.")
         return 0
@@ -333,6 +417,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         os.path.abspath(args.repo_root),
         fb_data,
         secret=secret,
+        bearer_token=bearer_token,
         dry_run=args.dry_run,
         mirror_assets=not args.no_assets_mirror,
     )
