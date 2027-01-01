@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-29 22:06:32 UTC",
+  "updated_at_utc": "2027-01-01 18:07:21 UTC",
   "default_iso": "eg",
   "countries": {
     "eg": {
@@ -17,8 +17,8 @@
       "path": "countries/eg",
       "firebase_path": "countries/eg",
       "overpass_enabled": true,
-      "version": "v1.0.9",
-      "last_updated": "2026-12-27 02:58:30 UTC"
+      "version": "v1.0.10",
+      "last_updated": "2027-01-01 18:07:21 UTC"
     }
   }
 }

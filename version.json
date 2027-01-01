@@ -1,6 +1,6 @@
 {
-  "version": "v1.0.9",
-  "last_updated": "2026-12-27 02:58:30 UTC",
+  "version": "v1.0.10",
+  "last_updated": "2027-01-01 18:07:21 UTC",
   "datasets": {
     "radars": "radars.geojson",
     "speed_bumps": "speed_bumps.geojson",

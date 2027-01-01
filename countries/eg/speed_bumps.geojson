@@ -1,5 +1,7 @@
 {
   "type": "FeatureCollection",
+  "generator": "maged-map-studio",
+  "timestamp": "2027-01-01T15:43:13Z",
   "features": [
     {
       "type": "Feature",
@@ -231,7 +233,6 @@
       "id": "node/322404472",
       "properties": {
         "@id": "node/322404472",
-        "name": "Al Sheikh Ali Youssef & Ali Pasha Ibrahim St.",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -814,21 +815,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/1098048862",
-      "properties": {
-        "@id": "node/1098048862",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.399432,
-          30.1243554
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/1098048935",
       "properties": {
         "@id": "node/1098048935",
@@ -839,21 +825,6 @@
         "coordinates": [
           31.3994072,
           30.1227671
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/1098048941",
-      "properties": {
-        "@id": "node/1098048941",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.3873329,
-          30.117744
         ]
       }
     },
@@ -2809,21 +2780,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/3664748852",
-      "properties": {
-        "@id": "node/3664748852",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.3784965,
-          30.0374637
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/3926924369",
       "properties": {
         "@id": "node/3926924369",
@@ -3652,7 +3608,6 @@
       "id": "node/5171977128",
       "properties": {
         "@id": "node/5171977128",
-        "highway": "crossing",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -3668,7 +3623,6 @@
       "id": "node/5171977132",
       "properties": {
         "@id": "node/5171977132",
-        "highway": "crossing",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -4126,36 +4080,6 @@
         "coordinates": [
           31.5815865,
           22.4062585
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/6095913478",
-      "properties": {
-        "@id": "node/6095913478",
-        "traffic_calming": "chicane"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.5488364,
-          22.4577015
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/6095913479",
-      "properties": {
-        "@id": "node/6095913479",
-        "traffic_calming": "chicane"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.5483771,
-          22.4585483
         ]
       }
     },
@@ -5424,7 +5348,6 @@
       "id": "node/6422801008",
       "properties": {
         "@id": "node/6422801008",
-        "name": "AUC Terminal",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -8692,36 +8615,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/9301724733",
-      "properties": {
-        "@id": "node/9301724733",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.7885849,
-          29.590383
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/9301724795",
-      "properties": {
-        "@id": "node/9301724795",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.78836,
-          29.5916861
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/9301724805",
       "properties": {
         "@id": "node/9301724805",
@@ -8732,36 +8625,6 @@
         "coordinates": [
           32.669307,
           29.8346457
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/9301724809",
-      "properties": {
-        "@id": "node/9301724809",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.7890457,
-          29.5904368
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/9301724862",
-      "properties": {
-        "@id": "node/9301724862",
-        "traffic_calming": "yes"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.788821,
-          29.5917456
         ]
       }
     },
@@ -9580,7 +9443,6 @@
       "id": "node/10694900722",
       "properties": {
         "@id": "node/10694900722",
-        "name": "المطب الجديد خلي بالكم منه  ٢٦/١٠/٢٩",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -9806,7 +9668,6 @@
       "id": "node/10916021383",
       "properties": {
         "@id": "node/10916021383",
-        "highway": "crossing",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -11442,7 +11303,6 @@
       "id": "node/12800000018",
       "properties": {
         "@id": "node/12800000018",
-        "highway": "crossing",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -14203,7 +14063,6 @@
       "id": "node/12926524307",
       "properties": {
         "@id": "node/12926524307",
-        "highway": "traffic_signals",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -32774,7 +32633,6 @@
       "id": "node/13182026848",
       "properties": {
         "@id": "node/13182026848",
-        "amenity": "drinking_water",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -55572,36 +55430,6 @@
     },
     {
       "type": "Feature",
-      "id": "node/13464459623",
-      "properties": {
-        "@id": "node/13464459623",
-        "traffic_calming": "mini_bumps"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.665526,
-          30.724855
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "node/13464459624",
-      "properties": {
-        "@id": "node/13464459624",
-        "traffic_calming": "mini_bumps"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.6651662,
-          30.7246279
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "node/13468594169",
       "properties": {
         "@id": "node/13468594169",
@@ -66015,7 +65843,6 @@
       "id": "node/13762120227",
       "properties": {
         "@id": "node/13762120227",
-        "amenity": "drinking_water",
         "traffic_calming": "bump"
       },
       "geometry": {
@@ -78706,7 +78533,6 @@
       "id": "node/14330747363",
       "properties": {
         "@id": "node/14330747363",
-        "name": "المطب لسه جديد خلي بالكم منه ٢٦/١٠/٢٩",
         "traffic_calming": "table"
       },
       "geometry": {
@@ -81189,208 +81015,6 @@
         "coordinates": [
           31.5251009,
           29.969379
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/753031916",
-      "properties": {
-        "@id": "way/753031916",
-        "name": "شارع الحاج/عبدالرؤف البرملى",
-        "maxspeed": "30",
-        "highway": "residential",
-        "traffic_calming": "mini_bumps"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.4800544,
-          30.5651399
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/943406559",
-      "properties": {
-        "@id": "way/943406559",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.496494,
-          29.99335
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/943406560",
-      "properties": {
-        "@id": "way/943406560",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.497424,
-          29.9943235
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/949008589",
-      "properties": {
-        "@id": "way/949008589",
-        "highway": "service",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          30.9392436,
-          29.9704955
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/984383141",
-      "properties": {
-        "@id": "way/984383141",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.5877664,
-          30.4010174
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1032692081",
-      "properties": {
-        "@id": "way/1032692081",
-        "name": "طريق الواحات البحريه, سيوه",
-        "maxspeed": "100",
-        "highway": "trunk",
-        "traffic_calming": "chicane"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          28.7568604,
-          28.4859431
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1107787434",
-      "properties": {
-        "@id": "way/1107787434",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.6552879,
-          29.9369247
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1107787451",
-      "properties": {
-        "@id": "way/1107787451",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.6538861,
-          29.939555
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1107788311",
-      "properties": {
-        "@id": "way/1107788311",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          31.6522642,
-          29.9383471
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1175032949",
-      "properties": {
-        "@id": "way/1175032949",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.1460767,
-          30.3948388
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1175036324",
-      "properties": {
-        "@id": "way/1175036324",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.3369713,
-          29.6809716
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1175036325",
-      "properties": {
-        "@id": "way/1175036325",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.3372362,
-          29.6809559
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/1175036326",
-      "properties": {
-        "@id": "way/1175036326",
-        "traffic_calming": "island"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          32.3373543,
-          29.6813194
         ]
       }
     },
